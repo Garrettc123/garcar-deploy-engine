@@ -47,7 +47,9 @@ def issue_signed_diagnostic(authority_gate, tpa, config_path: str | Path, signin
     action_id = getattr(tpa, "action_id", None)
     if not isinstance(action_id, str) or not action_id or len(action_id) > 96:
         raise PermissionError("Invalid authority action ID")
-    if transport_scope not in {"local", "garcar-diagnostics-v1"}:\n        raise PermissionError("Unsupported diagnostic transport scope")\n    now = int(time.time())
+    if transport_scope not in {"local", "garcar-diagnostics-v1"}:
+        raise PermissionError("Unsupported diagnostic transport scope")
+    now = int(time.time())
     payload = {
         "version": 1,
         "directive_id": str(uuid.uuid4()),
